@@ -3,18 +3,18 @@ import type { OMDbMovieDetail } from "@/types/omdb";
 import Link from "next/link";
 
 type Props = {
-  params: Promise<{ id: string }>; // params is a Promise in Next.js
+  params: Promise<{ id: string }>;
 };
 
-export default async function MoviePage({ params }: Props) {
-  const { id } = await params; // MUST await (Fix for Vercel build)
+export default async function MoviePage(props: Props) {
+  const { id } = await props.params;
 
   let data: OMDbMovieDetail | null = null;
 
   try {
     data = await fetchMovieByImdbId(id);
-  } catch (err) {
-    console.error("API fetch failed:", err);
+  } catch (error) {
+    console.error("Error fetching movie:", error);
   }
 
   if (!data || data.Response === "False") {
